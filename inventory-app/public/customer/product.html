@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Products</title>
+
+    <link rel="stylesheet" href="customer.css">
+</head>
+
+<body>
+
+    <div class="customer-layout">
+
+        <!-- Sidebar Navbar -->
+        <div id="navbar-container"></div>
+
+        <!-- Main Content -->
+        <main class="customer-main">
+
+            <section class="products-page">
+
+                <!-- Page Header -->
+                <div class="products-header">
+                    <div>
+                        <h1>Explore Products</h1>
+                        <p>Find the products you are looking for.</p>
+                    </div>
+                </div>
+
+                <!-- Search and Category Filter -->
+                <div class="product-search-bar">
+
+                    <input
+                        type="text"
+                        id="productSearch"
+                        placeholder="Search products by name or code..."
+                    >
+
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                    </select>
+
+                    <button type="button" id="searchProductBtn">
+                        Search
+                    </button>
+
+                </div>
+
+                <!-- Product Count -->
+                <p id="productCount">Loading products...</p>
+
+                <!-- Product Cards -->
+                <div class="product-grid" id="productContainer">
+                    <p>Loading products...</p>
+                </div>
+
+
+                
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Load Navbar -->
+    <script>
+        fetch("/customer/navbar.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Navbar loading failed");
+                }
+
+                return response.text();
+            })
+            .then(data => {
+
+                document.getElementById("navbar-container").innerHTML = data;
+
+                const script = document.createElement("script");
+                script.src = "/customer/navbar.js";
+                document.body.appendChild(script);
+
+            })
+            .catch(error => console.error("Navbar Error:", error));
+    </script>
+
+    <!-- Product JavaScript -->
+    <script src="product.js"></script>
+
+</body>
+</html>

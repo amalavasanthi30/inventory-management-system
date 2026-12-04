@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Inventory</title>
+    <link rel="stylesheet" href="customer.css">
+</head>
+<body>
+
+<div class="customer-layout">
+
+    <div id="navbar-container"></div>
+
+    <main class="customer-main">
+
+        <section class="products-page">
+
+            <div class="products-header">
+                <div>
+                    <h1>My Orders</h1>
+                    <p>Track all the orders you have placed.</p>
+                </div>
+            </div>
+
+            <div class="my-cart-section">
+                <div class="cart-header">
+                    <div>
+                        <h2>Order History</h2>
+                        <p>Your latest orders appear first.</p>
+                    </div>
+
+                    <span id="orderCount" class="cart-count">0 Orders</span>
+                </div>
+
+                <div id="ordersContainer"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    fetch("/customer/navbar.html")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Navbar file not found: " + response.status);
+            }
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById("navbar-container").innerHTML = data;
+
+            const script = document.createElement("script");
+            script.src = "/customer/navbar.js";
+            document.body.appendChild(script);
+        })
+        .catch(error => console.error("Navbar Error:", error));
+
+});
+</script>
+
+<script src="orders.js"></script>
+
+</body>
+</html>

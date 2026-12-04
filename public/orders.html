@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Inventory Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="orders.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <div id="navbar-container"></div>
+
+    <main class="main-content">
+
+        <section class="oc-hero">
+            <div>
+                <h1>Customer Orders</h1>
+                <p>Review the orders customers have placed and confirm or reject them.</p>
+            </div>
+            <div class="oc-hero-icon">🧾</div>
+        </section>
+
+        <section class="oc-card">
+            <div class="oc-card-head">
+                <div>
+                    <h2>Orders</h2>
+                    <p>Latest orders appear first.</p>
+                </div>
+                <span id="orderCount" class="oc-pill">0 Pending</span>
+            </div>
+
+            <div id="ordersContainer" class="oc-table-wrap"></div>
+        </section>
+
+    </main>
+</div>
+
+<div id="toast" class="oc-toast" hidden></div>
+
+<script src="navbar.js"></script>
+<script src="orders.js"></script>
+</body>
+</html>
