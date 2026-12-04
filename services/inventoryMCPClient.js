@@ -18,7 +18,7 @@ export const connectMCP = async () => {
         const transport = new StdioClientTransport({
             command: process.execPath,
             args: [serverPath],
-            env: { ...process.env },
+            // env: { ...process.env },
         });
 
         await mcpClient.connect(transport);
