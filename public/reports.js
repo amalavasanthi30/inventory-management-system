@@ -31,6 +31,14 @@ async function apiRequest(endpoint) {
     return data;
 }
 
+// CREATE AN ELEMENT WITH TEXT
+function createElement(tag, text, className) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    if (className) element.className = className;
+    return element;
+}
+
 // STOCK REPORT
 async function loadStockReport() {
     const table = document.getElementById("stockReportTable");
@@ -53,7 +61,7 @@ async function loadStockReport() {
                 item.category,
                 `₹${item.price}`,
                 item.availableQuantity,
-                item.stockStatus
+                item.availableQuantity === 0 ? "Out of Stock" : item.stockStatus
             ];
 
             values.forEach(value => {
@@ -61,6 +69,11 @@ async function loadStockReport() {
                 cell.textContent = value;
                 row.appendChild(cell);
             });
+
+            const status = row.lastChild;
+            const badge = createElement("span", status.textContent,
+                status.textContent === "Available" ? "badge ok" : "badge bad");
+            status.replaceChildren(badge);
 
             table.appendChild(row);
         });
@@ -70,41 +83,70 @@ async function loadStockReport() {
     }
 }
 
-// LOW STOCK REPORT
+// LOW STOCK REPORT - TILES
 async function loadLowStockReport() {
-    const table = document.getElementById("lowStockReportTable");
+    const box = document.getElementById("lowStockTiles");
 
     try {
         const data = await apiRequest("/low-stock");
-        table.innerHTML = "";
+        box.replaceChildren();
 
         if (!data.products.length) {
-            table.innerHTML = `<tr><td colspan="4">No low stock products</td></tr>`;
+            box.textContent = "No low stock products";
             return;
         }
 
         data.products.forEach(item => {
-            const row = document.createElement("tr");
-
-            const values = [
-                item.name,
-                item.productCode,
-                item.category,
-                item.quantity
-            ];
-
-            values.forEach(value => {
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
-
-            table.appendChild(row);
+            const tile = createElement("div", "", "tile");
+            tile.append(
+                createElement("strong", item.quantity),
+                createElement("span", item.name),
+                createElement("small", `${item.productCode} | ${item.category}`)
+            );
+            box.appendChild(tile);
         });
 
     } catch (error) {
-        table.innerHTML = `<tr><td colspan="4">${error.message}</td></tr>`;
+        box.textContent = error.message;
     }
+}
+
+// MOVEMENT CHART - IN and OUT quantity for each product
+function drawMovementChart(movements) {
+    const chart = document.getElementById("movementChart");
+    const totals = new Map();
+
+    movements.forEach(item => {
+        const name = item.product?.name || "N/A";
+        const total = totals.get(name) || { IN: 0, OUT: 0 };
+        total[item.movementType] += item.quantity;
+        totals.set(name, total);
+    });
+
+    chart.replaceChildren();
+
+    if (!totals.size) {
+        chart.textContent = "No movements found";
+        return;
+    }
+
+    const max = Math.max(1, ...[...totals.values()].flatMap(t => [t.IN, t.OUT]));
+
+    totals.forEach((total, name) => {
+        const row = createElement("div", "", "chart-row");
+        const bars = createElement("div", "", "bars");
+
+        ["IN", "OUT"].forEach(type => {
+            const line = createElement("div", "", "bar-line");
+            const bar = createElement("i", "", type.toLowerCase());
+            bar.style.width = `${(total[type] / max) * 85}%`;
+            line.append(bar, createElement("b", total[type]));
+            bars.appendChild(line);
+        });
+
+        row.append(createElement("span", name), bars);
+        chart.appendChild(row);
+    });
 }
 
 // INVENTORY MOVEMENT REPORT
@@ -126,6 +168,8 @@ async function loadMovementReport() {
 
         document.getElementById("totalOutTransactions").textContent =
             data.summary.totalOutTransactions;
+
+        drawMovementChart(data.movements);
 
         if (!data.movements.length) {
             table.innerHTML = `<tr><td colspan="6">No movements found</td></tr>`;
@@ -155,45 +199,49 @@ async function loadMovementReport() {
 
     } catch (error) {
         table.innerHTML = `<tr><td colspan="6">${error.message}</td></tr>`;
+        document.getElementById("movementChart").textContent = error.message;
     }
 }
 
-// SUPPLIER REPORT
+// SUPPLIER REPORT - WRITTEN REPORT
 async function loadSupplierReport() {
-    const table = document.getElementById("supplierReportTable");
+    const box = document.getElementById("supplierReport");
 
     try {
         const data = await apiRequest("/suppliers");
-        table.innerHTML = "";
+        const list = data.supplierReport;
+        box.replaceChildren();
 
-        if (!data.supplierReport.length) {
-            table.innerHTML = `<tr><td colspan="6">No suppliers found</td></tr>`;
+        if (!list.length) {
+            box.textContent = "No suppliers found";
             return;
         }
 
-        data.supplierReport.forEach(item => {
-            const row = document.createElement("tr");
+        const total = list.reduce((sum, s) => sum + s.totalQuantitySupplied, 0);
 
-            const values = [
-                item.supplierName,
-                item.contactPerson,
-                item.email,
-                item.phone,
-                item.totalStockInTransactions,
-                item.totalQuantitySupplied
-            ];
+        box.appendChild(createElement("p",
+            `Report date: ${new Date().toLocaleDateString("en-IN")}. ` +
+            `Total suppliers: ${list.length}. Total quantity supplied: ${total}.`, "report-intro"));
 
-            values.forEach(value => {
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
+        const ordered = createElement("ol", "", "supplier-list");
+
+        [...list]
+            .sort((a, b) => b.totalQuantitySupplied - a.totalQuantitySupplied)
+            .forEach(s => {
+                const entry = document.createElement("li");
+                entry.append(
+                    createElement("h4", s.supplierName),
+                    createElement("p",
+                        `Supplied ${s.totalQuantitySupplied} units in ${s.totalStockInTransactions} Stock IN transactions.`),
+                    createElement("small", `Contact: ${s.contactPerson} | ${s.email} | ${s.phone}`)
+                );
+                ordered.appendChild(entry);
             });
 
-            table.appendChild(row);
-        });
+        box.appendChild(ordered);
 
     } catch (error) {
-        table.innerHTML = `<tr><td colspan="6">${error.message}</td></tr>`;
+        box.textContent = error.message;
     }
 }
 

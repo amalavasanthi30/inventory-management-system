@@ -1,4 +1,3 @@
-
 const API_URL = "/api/orders";
 
 const token = sessionStorage.getItem("token");
@@ -95,8 +94,8 @@ function showMessage(text, isError = false) {
 
 // GET PRODUCT STOCK
 function stockOf(item) {
-    return item.productId && typeof item.productId === "object"
-        ? Number(item.productId.quantity)
+    return item.product && typeof item.product === "object"
+        ? Number(item.product.quantity)
         : null;
 }
 
@@ -140,101 +139,95 @@ function renderOrders() {
         return;
     }
 
-    const rows = orders.map((order, index) => {
+    // one table row per ORDER ITEM; the same order ID repeats on every row
+    let serial = 0;
 
-        const customer = order.customerId || {};
-        const items = order.products || [];
+    const rows = orders.map(order => {
 
-        let notEnough = false;
-
-        const productsHtml = items.map(item => {
-
-            const stock = stockOf(item);
-            const short = stock === null || stock < item.quantity;
-
-            if (short) notEnough = true;
-
-            return `
-                <div class="oc-prod">
-                    <strong>${escapeHtml(item.productName)}</strong>
-
-                    <small>
-                        ${money(item.price)} ×
-                        <b>${escapeHtml(item.quantity)}</b>
-                    </small>
-
-                    ${short && order.status === "Pending" ? `
-                        <span class="oc-low">
-                            ${stock === null
-                                ? "Product deleted"
-                                : `Only ${stock} in stock`}
-                        </span>
-                    ` : ""}
-                </div>
-            `;
-        }).join("");
-
+        const customer = order.customer || {};
+        const items = order.items || [];
         const isPending = order.status === "Pending";
         const statusClass = getStatusClass(order.status);
 
-        return `
-            <tr data-id="${escapeHtml(order._id)}">
+        // Confirm is disabled if ANY item of the order lacks stock
+        const notEnough = items.some(item => {
+            const stock = stockOf(item);
+            return stock === null || stock < item.quantity;
+        });
 
-                <td>${index + 1}</td>
+        return items.map((item, i) => {
 
-                <td class="oc-order-id">
-                    ${escapeHtml(order.orderId)}
-                </td>
+            serial++;
 
-                <td>
-                    ${escapeHtml(customer.name || customer.customerName || "Deleted customer")}
+            const stock = stockOf(item);
+            const short = stock === null || stock < item.quantity;
+            const first = i === 0;
 
-                    <span class="oc-sub">
-                        ${escapeHtml(customer.phone || customer.email || "")}
-                    </span>
-                </td>
+            return `
+                <tr data-id="${escapeHtml(order._id)}">
 
-                <td>${formatDate(order)}</td>
+                    <td>${serial}</td>
 
-                <td>${productsHtml}</td>
+                    <td class="oc-order-id">
+                        ${escapeHtml(order.orderNumber)}
+                    </td>
 
-                <td class="oc-total">
-                    ${money(order.totalAmount)}
-                </td>
+                    <td>
+                        ${escapeHtml(customer.name || "Deleted customer")}
+                        <span class="oc-sub">
+                            ${escapeHtml(customer.phone || customer.email || "")}
+                        </span>
+                    </td>
 
-                <td>
-                    <span class="oc-badge ${statusClass}">
-                        ${escapeHtml(order.status || "Pending")}
-                    </span>
-                </td>
+                    <td>${formatDate(order)}</td>
 
-                <td>
-                    ${isPending ? `
-                        <div class="oc-actions">
-
-                            <button
-                                type="button"
-                                class="oc-btn confirm"
-                                data-action="Confirmed"
-                                ${notEnough
-                                    ? 'disabled title="Not enough stock"'
-                                    : ""}>
-                                Confirm
-                            </button>
-
-                            <button
-                                type="button"
-                                class="oc-btn reject"
-                                data-action="Rejected">
-                                Reject
-                            </button>
-
+                    <td>
+                        <div class="oc-prod">
+                            <strong>${escapeHtml(item.productName)}</strong>
+                            <small>
+                                ${money(item.price)} ×
+                                <b>${escapeHtml(item.quantity)}</b>
+                            </small>
+                            ${short && isPending ? `
+                                <span class="oc-low">
+                                    ${stock === null
+                                        ? "Product deleted"
+                                        : `Only ${stock} in stock`}
+                                </span>
+                            ` : ""}
                         </div>
-                    ` : ""}
-                </td>
+                    </td>
 
-            </tr>
-        `;
+                    <td class="oc-total">
+                        ${money(item.subtotal)}
+                        ${first ? `<span class="oc-sub">Order total: ${money(order.totalAmount)}</span>` : ""}
+                    </td>
+
+                    <td>
+                        <span class="oc-badge ${statusClass}">
+                            ${escapeHtml(order.status || "Pending")}
+                        </span>
+                    </td>
+
+                    ${first ? `<td rowspan="${items.length}" style="vertical-align: middle;">
+                        ${isPending ? `
+                            <div class="oc-actions">
+                                <button type="button" class="oc-btn confirm"
+                                    data-action="Confirmed"
+                                    ${notEnough ? 'disabled title="Not enough stock"' : ""}>
+                                    Confirm
+                                </button>
+                                <button type="button" class="oc-btn reject"
+                                    data-action="Rejected">
+                                    Reject
+                                </button>
+                            </div>
+                        ` : ""}
+                    </td>` : ""}
+
+                </tr>
+            `;
+        }).join("");
     }).join("");
 
     ordersContainer.innerHTML = `

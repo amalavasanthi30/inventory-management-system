@@ -1319,3 +1319,188 @@ body {
     font-weight: 600;
 }
 .ord-message.error h3 { color: #b91c1c; }
+/* =====================================
+   CUSTOMER DASHBOARD - HERO BANNER
+===================================== */
+
+.welcome-section {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 36px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #102e53, #347fc0);
+    box-shadow: 0 8px 22px rgba(20, 47, 80, 0.13);
+    overflow: hidden;
+}
+
+.welcome-section::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -60px;
+    top: -90px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+}
+
+.welcome-section h1 {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: #dceaff;
+    font-size: 15px;
+}
+
+.welcome-icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* =====================================
+   STAT CARD COLORS (cards have no color classes in HTML)
+===================================== */
+
+.dashboard-card:nth-child(1) { border-bottom-color: #4285f4; }
+.dashboard-card:nth-child(1) .card-icon { background: #e7f0ff; }
+
+.dashboard-card:nth-child(2) { border-bottom-color: #f5a623; }
+.dashboard-card:nth-child(2) .card-icon { background: #fff2d9; }
+
+.dashboard-card:nth-child(3) { border-bottom-color: #28a66a; }
+.dashboard-card:nth-child(3) .card-icon { background: #e0f7eb; }
+
+.dashboard-card:nth-child(4) { border-bottom-color: #9b59b6; }
+.dashboard-card:nth-child(4) .card-icon { background: #f3e5f9; }
+
+/* =====================================
+   QUICK ACTIONS (matches your HTML)
+===================================== */
+
+.quick-actions-section {
+    margin-bottom: 18px;
+}
+
+.quick-actions-section h2 {
+    color: #142f50;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 0;
+}
+
+.action-card {
+    padding: 0;
+}
+
+.action-card .view-link {
+    display: block;
+    padding: 16px 20px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.action-icon {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.action-card h3 {
+    color: #142f50;
+    font-size: 15px;
+    margin-bottom: 4px;
+    text-decoration: none;
+}
+
+.action-card p {
+    color: #8995a5;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* =====================================
+   SHOPPING BANNER ICONS
+===================================== */
+
+.shopping-banner-icons {
+    font-size: 44px;
+    white-space: nowrap;
+    padding: 10px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 700px) {
+    .welcome-section {
+        padding: 22px;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .welcome-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 32px;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .shopping-banner-icons {
+        font-size: 30px;
+    }
+}
+/* =====================================
+   HAPPY SHOPPING BANNER - LIGHT COLOR
+===================================== */
+
+.shopping-banner {
+    background: linear-gradient(110deg, #e3f0ff, #cfe5fb);
+    color: #173f70;
+    border: 1px solid #c3dcf5;
+    box-shadow: 0 4px 14px rgba(52, 127, 192, 0.10);
+}
+
+.shopping-banner h2 {
+    color: #173f70;
+}
+
+.shopping-banner p {
+    color: #4a6485;
+}
+
+.shopping-banner .shop-now-btn {
+    background: #173f70;
+    color: #ffffff;
+}
+
+.shopping-banner .shop-now-btn:hover {
+    background: #2878bd;
+}

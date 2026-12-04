@@ -136,7 +136,7 @@ function displayInventory(records) {
             item.quantity ?? "-",
             item.supplier?.supplierName || "-",
             item.customer?.customerName || item.customer?.name || "-",
-            item.order?.orderId || "-",
+            item.order?.orderNumber || "-",
             item.notes || "-",
             formattedDate
         ];
@@ -192,7 +192,7 @@ if (searchInput) {
                 item.supplier?.supplierName,
                 item.customer?.customerName,
                 item.customer?.name,
-                item.order?.orderId,
+                item.order?.orderNumber,
                 item.notes,
                 item.quantity
             ];
@@ -435,7 +435,7 @@ async function openStockOutModal() {
 
                         ${orders.map(order => `
                             <option value="${order._id}">
-                                ${order.orderId}
+                                ${order.orderNumber}
                             </option>
                         `).join("")}
 
@@ -529,11 +529,11 @@ function loadOrderDetails(order) {
 
     if (!order) return;
 
-    const customer = order.customerId;
+    const customer = order.customer;
 
     details.innerHTML = `
         <p>
-            <strong>Order ID:</strong> ${order.orderId}
+            <strong>Order ID:</strong> ${order.orderNumber}
         </p>
 
         <p>
@@ -547,10 +547,10 @@ function loadOrderDetails(order) {
         </p>
     `;
 
-    const products = order.products || [];
+    const products = (order.items || []).filter(i => i.remaining > 0);
 
     products.forEach(item => {
-        const product = item.productId;
+        const product = item.product;
 
         if (!product || !product._id) return;
 
@@ -559,9 +559,9 @@ function loadOrderDetails(order) {
         option.value = product._id;
 
         option.textContent =
-            `${item.productName || product.name} - Ordered: ${item.quantity} - Available: ${product.quantity}`;
+            `${item.productName || product.name} - Remaining: ${item.remaining} - Available: ${product.quantity}`;
 
-        option.dataset.orderedQuantity = item.quantity;
+        option.dataset.orderedQuantity = item.remaining;
 
         option.dataset.availableStock = product.quantity;
 

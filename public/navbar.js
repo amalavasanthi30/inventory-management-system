@@ -40,3 +40,12 @@ async function loadNavbar() {
 
 // LOAD NAVBAR
 loadNavbar();
+
+// ADMIN LOGOUT WITH CONFIRMATION
+function confirmLogout() {
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
+    window.location.replace("/register.html");
+}

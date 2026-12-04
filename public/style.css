@@ -24,8 +24,8 @@ body {
     background:
         linear-gradient(
             135deg,
-            rgba(5, 25, 55, 0.88),
-            rgba(13, 65, 125, 0.72)
+            rgba(5, 25, 55, 0.75),
+            rgba(13, 65, 125, 0.55)
         ),
         url("images/inventory-background.jpg");
     background-size: cover;
@@ -1401,4 +1401,1653 @@ body:has(.stats-container) .recent-section table tbody tr:hover {
     background: #ede9fe;
     color: #6d28d9;
     border-color: #c4b5fd;
+}
+
+/* LOGIN AND REGISTRATION IMAGE */
+.auth-banner {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+/* COMPACT LOGIN AND REGISTRATION */
+.login-container { padding: 12px; }
+.login-card { max-width: 440px; padding: 18px 26px; }
+.login-card .auth-banner { height: 90px; object-fit: contain; background: #dbeafe; margin-bottom: 8px; }
+.login-card h1 { font-size: 19px; margin: 0 0 8px; }
+.login-card h2 { font-size: 19px; margin: 0 0 2px; }
+.login-card > p { font-size: 13px; margin: 0 0 10px; }
+.login-card .form-group { margin-bottom: 9px; }
+.login-card label { font-size: 12px; margin-bottom: 3px; }
+.login-card input { padding: 8px 10px; font-size: 13px; }
+.login-card button { padding: 9px; margin-top: 2px; font-size: 14px; }
+.login-card #message { margin: 6px 0 0; }
+.login-card #message:empty { display: none; }
+.login-card .auth-link { margin: 8px 0 0; font-size: 13px; }
+
+/* Registration: two fields in one row */
+#registerForm { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+#registerForm .form-group:nth-of-type(n+5),
+#registerForm > button,
+#registerForm > p { grid-column: 1 / -1; }
+
+@media (max-width: 480px) {
+    #registerForm { grid-template-columns: 1fr; }
+}
+.auth-link {
+    text-align: center;
+    font-size: 14px;
+    margin: 16px 0 0;
+}
+/* REPORTS PAGE: table, tiles, chart, written report */
+
+.badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge.ok { background: #dcfce7; color: #15803d; }
+.badge.bad { background: #fee2e2; color: #b91c1c; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+    padding: 20px 12px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #ef4444, #b91c1c); }
+.tile strong { font-size: 34px; }
+.tile span { font-weight: 700; }
+
+.legend { display: flex; gap: 18px; margin-bottom: 14px; font-size: 13px; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; }
+.legend .in::before, .bar-line .in { background: #16a34a; }
+.legend .out::before, .bar-line .out { background: #f97316; }
+.chart-row { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid #edf0f5; font-size: 14px; }
+.bar-line { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+.bar-line i { display: block; height: 14px; border-radius: 0 5px 5px 0;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bar-line b { font-size: 12px; }
+details { margin-top: 18px; }
+summary { cursor: pointer; color: #174a8b; font-weight: 600; margin-bottom: 12px; }
+
+.report-intro { background: #eef4fc; border-left: 5px solid #174a8b; padding: 14px; border-radius: 6px; }
+.supplier-list li { padding: 12px 0; border-bottom: 1px dashed #cbd5e1; overflow-wrap: anywhere; }
+.supplier-list h4 { margin: 0 0 4px; color: #173b70; font-size: 17px; }
+.supplier-list p { margin: 0 0 4px; }
+.supplier-list small { color: #64748b; }
+.print-btn { margin-top: 12px; padding: 11px 20px; border: 0; border-radius: 7px; background: #174a8b; color: #fff; cursor: pointer; }
+
+@media (max-width: 600px) { .chart-row { grid-template-columns: 1fr; gap: 2px; } }
+@media print {
+    #navbar-container, .print-btn, details { display: none; }
+    .main-content { margin: 0; width: 100%; }
+}
+
+/* COLOURFUL SUMMARY BOXES */
+.report-summary .report-card { border: 0; }
+.report-summary .report-card h3,
+.report-summary .report-card p { color: #fff; }
+.report-summary .report-card:nth-child(1) { background: linear-gradient(135deg, #16a34a, #15803d); }
+.report-summary .report-card:nth-child(2) { background: linear-gradient(135deg, #ea580c, #c2410c); }
+.report-summary .report-card:nth-child(3) { background: linear-gradient(135deg, #0284c7, #0369a1); }
+.report-summary .report-card:nth-child(4) { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+
+/* =====================================================
+   PRODUCTS PAGE - MODERN RESTYLE (matches Figma design)
+   Load AFTER style.css:
+   <link rel="stylesheet" href="products-page.css">
+===================================================== */
+
+/* ---------- Header banner ---------- */
+
+.main-content:has(#searchProduct) .topbar {
+    padding: 28px 34px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #102e53, #347fc0);
+    box-shadow: 0 8px 22px rgba(20, 47, 80, 0.13);
+}
+
+.main-content:has(#searchProduct) .topbar h2 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.main-content:has(#searchProduct) .topbar p {
+    color: #dceaff;
+    font-size: 15px;
+}
+
+.main-content:has(#searchProduct) .profile {
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* ---------- Main card ---------- */
+
+.recent-section:has(#searchProduct) {
+    padding: 28px 32px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(20, 47, 80, 0.06);
+}
+
+.recent-section:has(#searchProduct) .section-header h2 {
+    margin: 0 0 6px;
+    color: #142f50;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.recent-section:has(#searchProduct) .section-header p {
+    color: #66778f;
+    font-size: 14px;
+}
+
+/* ---------- Add Product button ---------- */
+
+#addProductBtn,
+.recent-section:has(#searchProduct) .section-header #addProductBtn {
+    padding: 13px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #173b70, #2878bd);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(23, 59, 112, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#addProductBtn:hover,
+.recent-section:has(#searchProduct) .section-header #addProductBtn:hover {
+    background: linear-gradient(120deg, #173b70, #2878bd);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(23, 59, 112, 0.30);
+}
+
+/* ---------- Search box ---------- */
+
+.recent-section:has(#searchProduct) #searchProduct {
+    width: 100%;
+    max-width: 380px;
+    height: 46px;
+    padding: 0 20px;
+    margin-bottom: 22px;
+    border: 1px solid #dce4ef;
+    border-radius: 999px;
+    background: #f8faff;
+    font-size: 14px;
+    outline: none;
+}
+
+.recent-section:has(#searchProduct) #searchProduct:focus {
+    background: #ffffff;
+    border-color: #347fc0;
+    box-shadow: 0 0 0 4px rgba(52, 127, 192, 0.12);
+}
+
+/* ---------- Table ---------- */
+
+.recent-section:has(#searchProduct) .table-container {
+    margin-top: 0;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.recent-section:has(#searchProduct) .table-container table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.recent-section:has(#searchProduct) .table-container thead th {
+    padding: 15px 16px;
+    background: #eef4fc;
+    color: #173b70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #dbe5f2;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody td {
+    height: 66px;
+    padding: 8px 16px;
+    background: #ffffff;
+    color: #303846;
+    font-size: 14px;
+    border-bottom: 1px solid #eef2f8;
+    vertical-align: middle;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody tr:nth-child(even) td {
+    background: #fafcff;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody tr:hover td {
+    background: #eef5ff;
+}
+
+/* ---------- Product image ---------- */
+
+.recent-section:has(#searchProduct) .table-container tbody td:first-child {
+    width: 100px;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody td:first-child img {
+    width: 52px !important;
+    height: 52px !important;
+    padding: 4px;
+    border: 1px solid #e3eaf4;
+    border-radius: 10px !important;
+    object-fit: contain !important;
+    background: #ffffff;
+}
+
+/* ---------- Column text ---------- */
+
+.recent-section:has(#searchProduct) .table-container tbody td:nth-child(2) {
+    color: #142f50;
+    font-weight: 600;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody td:nth-child(3) {
+    color: #64748b;
+    letter-spacing: 0.3px;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody td:nth-child(5) {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody td:nth-child(6) {
+    color: #142f50;
+    font-weight: 600;
+}
+
+/* ---------- Edit / Delete pills ---------- */
+
+.recent-section:has(#searchProduct) .table-container tbody td:last-child button {
+    padding: 8px 16px;
+    margin-right: 8px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody td:last-child button:first-child {
+    background: #e7f0ff !important;
+    color: #1d4ed8 !important;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody td:last-child button:first-child:hover {
+    background: #1d4ed8 !important;
+    color: #ffffff !important;
+    opacity: 1;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody td:last-child button:last-child {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+}
+
+.recent-section:has(#searchProduct) .table-container tbody td:last-child button:last-child:hover {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+    opacity: 1;
+}
+
+/* ---------- Add / Edit modal ---------- */
+
+.product-modal form {
+    padding: 32px;
+    border-radius: 16px;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+    .main-content:has(#searchProduct) .topbar {
+        padding: 20px;
+    }
+
+    .recent-section:has(#searchProduct) {
+        padding: 18px;
+    }
+
+    .recent-section:has(#searchProduct) #searchProduct {
+        max-width: 100%;
+    }
+}
+/* =====================================================
+   SUPPLIERS PAGE - MODERN RESTYLE (same look as Products)
+   Load AFTER style.css:
+   <link rel="stylesheet" href="suppliers-page.css">
+===================================================== */
+
+/* ---------- Header banner ---------- */
+
+.main-content:has(#searchSupplier) .topbar {
+    padding: 28px 34px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #102e53, #347fc0);
+    box-shadow: 0 8px 22px rgba(20, 47, 80, 0.13);
+}
+
+.main-content:has(#searchSupplier) .topbar h2 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.main-content:has(#searchSupplier) .topbar p {
+    color: #dceaff;
+    font-size: 15px;
+}
+
+.main-content:has(#searchSupplier) .profile {
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* ---------- Main card ---------- */
+
+.main-content:has(#searchSupplier) > section {
+    padding: 28px 32px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(20, 47, 80, 0.06);
+}
+
+.main-content:has(#searchSupplier) .section-header h2 {
+    margin: 0 0 6px;
+    color: #142f50;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.main-content:has(#searchSupplier) .section-header p {
+    color: #66778f;
+    font-size: 14px;
+}
+
+/* ---------- Add Supplier button ---------- */
+
+#addSupplierBtn,
+.main-content:has(#searchSupplier) .section-header #addSupplierBtn {
+    padding: 13px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #173b70, #2878bd);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(23, 59, 112, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#addSupplierBtn:hover,
+.main-content:has(#searchSupplier) .section-header #addSupplierBtn:hover {
+    background: linear-gradient(120deg, #173b70, #2878bd);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(23, 59, 112, 0.30);
+}
+
+/* ---------- Search box ---------- */
+
+.main-content:has(#searchSupplier) #searchSupplier {
+    width: 100%;
+    max-width: 380px;
+    height: 46px;
+    padding: 0 20px;
+    margin-bottom: 22px;
+    border: 1px solid #dce4ef;
+    border-radius: 999px;
+    background: #f8faff;
+    font-size: 14px;
+    outline: none;
+}
+
+.main-content:has(#searchSupplier) #searchSupplier:focus {
+    background: #ffffff;
+    border-color: #347fc0;
+    box-shadow: 0 0 0 4px rgba(52, 127, 192, 0.12);
+}
+
+/* ---------- Table ---------- */
+
+.main-content:has(#searchSupplier) .table-container {
+    margin-top: 0;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.main-content:has(#searchSupplier) .table-container table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.main-content:has(#searchSupplier) .table-container thead th {
+    padding: 15px 16px;
+    background: #eef4fc;
+    color: #173b70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #dbe5f2;
+}
+
+.main-content:has(#searchSupplier) .table-container tbody td {
+    height: 62px;
+    padding: 8px 16px;
+    background: #ffffff;
+    color: #303846;
+    font-size: 14px;
+    border-bottom: 1px solid #eef2f8;
+    vertical-align: middle;
+}
+
+.main-content:has(#searchSupplier) .table-container tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.main-content:has(#searchSupplier) .table-container tbody tr:nth-child(even) td {
+    background: #fafcff;
+}
+
+.main-content:has(#searchSupplier) .table-container tbody tr:hover td {
+    background: #eef5ff;
+}
+
+/* ---------- Column text ---------- */
+
+/* Supplier name: bold, no awkward wrapping */
+.main-content:has(#searchSupplier) .table-container tbody td:nth-child(1) {
+    color: #142f50;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Email */
+.main-content:has(#searchSupplier) .table-container tbody td:nth-child(2) {
+    color: #2563eb;
+}
+
+/* Phone */
+.main-content:has(#searchSupplier) .table-container tbody td:nth-child(3) {
+    color: #475569;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+/* Address */
+.main-content:has(#searchSupplier) .table-container tbody td:nth-child(4) {
+    color: #64748b;
+}
+
+/* ---------- Edit / Delete pills ---------- */
+
+.main-content:has(#searchSupplier) .table-container tbody td:last-child {
+    white-space: nowrap;
+}
+
+.main-content:has(#searchSupplier) .table-container tbody td:last-child button {
+    padding: 8px 16px;
+    margin-right: 8px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.main-content:has(#searchSupplier) .table-container tbody td:last-child button:first-child {
+    background: #e7f0ff !important;
+    color: #1d4ed8 !important;
+}
+
+.main-content:has(#searchSupplier) .table-container tbody td:last-child button:first-child:hover {
+    background: #1d4ed8 !important;
+    color: #ffffff !important;
+    opacity: 1;
+}
+
+.main-content:has(#searchSupplier) .table-container tbody td:last-child button:last-child {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+}
+
+.main-content:has(#searchSupplier) .table-container tbody td:last-child button:last-child:hover {
+    background: #dc3545 !important;
+    color: #ffffff !important;
+    opacity: 1;
+}
+
+/* ---------- Add / Edit modal ---------- */
+
+.product-modal form {
+    padding: 32px;
+    border-radius: 16px;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+    .main-content:has(#searchSupplier) .topbar {
+        padding: 20px;
+    }
+
+    .main-content:has(#searchSupplier) > section {
+        padding: 18px;
+    }
+
+    .main-content:has(#searchSupplier) #searchSupplier {
+        max-width: 100%;
+    }
+}
+/* =====================================================
+   INVENTORY PAGE - MODERN RESTYLE (same look as Products)
+   Load AFTER style.css:
+   <link rel="stylesheet" href="inventory-page.css">
+===================================================== */
+
+/* ---------- Header banner ---------- */
+
+.main-content:has(#searchInventory) .topbar {
+    padding: 28px 34px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #102e53, #347fc0);
+    box-shadow: 0 8px 22px rgba(20, 47, 80, 0.13);
+}
+
+.main-content:has(#searchInventory) .topbar h1,
+.main-content:has(#searchInventory) .topbar h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.main-content:has(#searchInventory) .topbar p {
+    margin-top: 6px;
+    color: #dceaff;
+    font-size: 15px;
+}
+
+.main-content:has(#searchInventory) .profile {
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* ---------- Stock IN / Stock OUT buttons ---------- */
+
+.main-content:has(#searchInventory) .inventory-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0 0 22px;
+}
+
+.main-content:has(#searchInventory) .inventory-actions button {
+    padding: 13px 28px;
+    border: 0;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Stock IN - green */
+.main-content:has(#searchInventory) .inventory-actions button:first-child {
+    background: linear-gradient(120deg, #15803d, #22a35a);
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+}
+
+/* Stock OUT - red */
+.main-content:has(#searchInventory) .inventory-actions button:nth-child(2) {
+    background: linear-gradient(120deg, #b91c1c, #e04b4b);
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
+}
+
+.main-content:has(#searchInventory) .inventory-actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(20, 47, 80, 0.25);
+}
+
+/* ---------- History card ---------- */
+
+.main-content:has(#searchInventory) .inventory-section {
+    padding: 28px 32px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(20, 47, 80, 0.06);
+}
+
+.main-content:has(#searchInventory) .inventory-section h2 {
+    margin: 0 0 18px;
+    color: #142f50;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* ---------- Search box ---------- */
+
+.main-content:has(#searchInventory) #searchInventory {
+    width: 100%;
+    max-width: 420px;
+    height: 46px;
+    padding: 0 20px;
+    margin-bottom: 22px;
+    border: 1px solid #dce4ef;
+    border-radius: 999px;
+    background: #f8faff;
+    font-size: 14px;
+    outline: none;
+}
+
+.main-content:has(#searchInventory) #searchInventory:focus {
+    background: #ffffff;
+    border-color: #347fc0;
+    box-shadow: 0 0 0 4px rgba(52, 127, 192, 0.12);
+}
+
+/* ---------- Table ---------- */
+
+.main-content:has(#searchInventory) .table-container {
+    margin-top: 0;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.main-content:has(#searchInventory) .table-container table,
+.main-content:has(#searchInventory) .inventory-section table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.main-content:has(#searchInventory) .inventory-section table thead th {
+    padding: 15px 16px;
+    background: #eef4fc;
+    color: #173b70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #dbe5f2;
+}
+
+.main-content:has(#searchInventory) .inventory-section table tbody td {
+    padding: 13px 16px;
+    background: #ffffff;
+    color: #303846;
+    font-size: 14px;
+    border-bottom: 1px solid #eef2f8;
+    vertical-align: middle;
+}
+
+.main-content:has(#searchInventory) .inventory-section table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.main-content:has(#searchInventory) .inventory-section table tbody tr:nth-child(even) td {
+    background: #fafcff;
+}
+
+.main-content:has(#searchInventory) .inventory-section table tbody tr:hover td {
+    background: #eef5ff;
+}
+
+/* ---------- Column text ---------- */
+
+/* Product name */
+.main-content:has(#searchInventory) .inventory-section table tbody td:nth-child(1) {
+    color: #142f50;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Product code */
+.main-content:has(#searchInventory) .inventory-section table tbody td:nth-child(2) {
+    color: #64748b;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+/* Quantity */
+.main-content:has(#searchInventory) .inventory-section table tbody td:nth-child(4) {
+    color: #142f50;
+    font-weight: 700;
+}
+
+/* Date */
+.main-content:has(#searchInventory) .inventory-section table tbody td:last-child {
+    color: #64748b;
+    white-space: nowrap;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+    .main-content:has(#searchInventory) .topbar {
+        padding: 20px;
+    }
+
+    .main-content:has(#searchInventory) .inventory-section {
+        padding: 18px;
+    }
+
+    .main-content:has(#searchInventory) #searchInventory {
+        max-width: 100%;
+    }
+
+    .main-content:has(#searchInventory) .inventory-actions button {
+        width: 100%;
+    }
+}
+/* Orders page - match other admin pages */
+.oc-hero {
+    padding: 28px 34px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #102e53, #347fc0);
+    box-shadow: 0 8px 22px rgba(20, 47, 80, 0.13);
+}
+
+.oc-hero h1 {
+    font-size: 28px;
+}
+
+.oc-hero-icon {
+    font-size: 52px;
+}
+
+.oc-card {
+    padding: 28px 32px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(20, 47, 80, 0.06);
+}
+
+.oc-card-head h2 {
+    font-size: 24px;
+}
+
+.oc-table th {
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.oc-table tbody tr:nth-child(even) td {
+    background: #fafcff;
+}
+
+.oc-table tbody tr:hover td {
+    background: #eef5ff;
+}
+/* =====================================================
+   AI ASSISTANT PAGE - MODERN RESTYLE
+   Load AFTER style.css:
+   <link rel="stylesheet" href="ai-page.css">
+===================================================== */
+
+/* ---------- Header banner ---------- */
+
+.main-content:has(.ai-chat-container) .topbar {
+    padding: 28px 34px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #102e53, #347fc0);
+    box-shadow: 0 8px 22px rgba(20, 47, 80, 0.13);
+}
+
+.main-content:has(.ai-chat-container) .topbar h1,
+.main-content:has(.ai-chat-container) .topbar h2 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.main-content:has(.ai-chat-container) .topbar p {
+    color: #dceaff;
+    font-size: 15px;
+}
+
+.main-content:has(.ai-chat-container) .profile {
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* ---------- Main card ---------- */
+
+.main-content:has(.ai-chat-container) > section {
+    padding: 28px 32px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(20, 47, 80, 0.06);
+}
+
+.main-content:has(.ai-chat-container) > section > h2,
+.main-content:has(.ai-chat-container) .section-header h2 {
+    margin: 0 0 6px;
+    color: #142f50;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.main-content:has(.ai-chat-container) > section > p,
+.main-content:has(.ai-chat-container) .section-header p {
+    margin: 0 0 18px;
+    color: #66778f;
+    font-size: 14px;
+}
+
+/* ---------- Chat window ---------- */
+
+.main-content:has(.ai-chat-container) .ai-chat-container {
+    height: 440px;
+    padding: 24px;
+    gap: 16px;
+    border: 1px solid #e3eaf4;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 95% 0%, rgba(52, 127, 192, 0.08), transparent 30%),
+        #f5f8fd;
+    scroll-behavior: smooth;
+}
+
+/* Thin scrollbar */
+.ai-chat-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ai-chat-container::-webkit-scrollbar-thumb {
+    background: #c5d3e6;
+    border-radius: 999px;
+}
+
+/* ---------- Message bubbles ---------- */
+
+.main-content:has(.ai-chat-container) .ai-message,
+.main-content:has(.ai-chat-container) .user-message {
+    max-width: 75%;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.65;
+    box-shadow: 0 3px 10px rgba(20, 47, 80, 0.06);
+}
+
+/* AI bubble - white with blue accent */
+.main-content:has(.ai-chat-container) .ai-message {
+    border: 1px solid #e3eaf4;
+    border-left: 4px solid #347fc0;
+    border-radius: 4px 16px 16px 16px;
+    background: #ffffff;
+    color: #263445;
+}
+
+.main-content:has(.ai-chat-container) .ai-message strong {
+    color: #142f50;
+}
+
+.main-content:has(.ai-chat-container) .ai-message ul {
+    margin: 10px 0 0 4px;
+    padding-left: 20px;
+}
+
+.main-content:has(.ai-chat-container) .ai-message li {
+    margin-bottom: 5px;
+}
+
+/* User bubble - blue gradient */
+.main-content:has(.ai-chat-container) .user-message {
+    border: 0;
+    border-radius: 16px 4px 16px 16px;
+    background: linear-gradient(120deg, #173b70, #2878bd);
+    color: #ffffff;
+}
+
+.main-content:has(.ai-chat-container) .user-message strong,
+.main-content:has(.ai-chat-container) .user-message p {
+    color: #ffffff;
+}
+
+/* ---------- Input area ---------- */
+
+.main-content:has(.ai-chat-container) .ai-input-area {
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.main-content:has(.ai-chat-container) .ai-input-area input {
+    height: 50px;
+    padding: 0 22px;
+    border: 1px solid #dce4ef;
+    border-radius: 999px;
+    background: #f8faff;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.main-content:has(.ai-chat-container) .ai-input-area input:focus {
+    background: #ffffff;
+    border-color: #347fc0;
+    box-shadow: 0 0 0 4px rgba(52, 127, 192, 0.12);
+}
+
+.main-content:has(.ai-chat-container) .ai-input-area button {
+    height: 50px;
+    padding: 0 32px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #173b70, #2878bd);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(23, 59, 112, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.main-content:has(.ai-chat-container) .ai-input-area button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(23, 59, 112, 0.30);
+}
+
+.main-content:has(.ai-chat-container) #aiStatus {
+    margin-top: 12px;
+    color: #64748b;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+    .main-content:has(.ai-chat-container) .topbar {
+        padding: 20px;
+    }
+
+    .main-content:has(.ai-chat-container) > section {
+        padding: 18px;
+    }
+
+    .main-content:has(.ai-chat-container) .ai-chat-container {
+        height: 380px;
+        padding: 14px;
+    }
+
+    .main-content:has(.ai-chat-container) .ai-message,
+    .main-content:has(.ai-chat-container) .user-message {
+        max-width: 92%;
+    }
+
+    .main-content:has(.ai-chat-container) .ai-input-area button {
+        width: 100%;
+    }
+}
+/* =====================================================
+   REPORTS PAGE - MODERN RESTYLE
+   Load AFTER style.css:
+   <link rel="stylesheet" href="reports-page.css">
+===================================================== */
+
+/* ---------- Header banner ---------- */
+
+.main-content:has(.report-section) .topbar {
+    padding: 28px 34px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #102e53, #347fc0);
+    box-shadow: 0 8px 22px rgba(20, 47, 80, 0.13);
+}
+
+.main-content:has(.report-section) .topbar h1,
+.main-content:has(.report-section) .topbar h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.main-content:has(.report-section) .topbar p {
+    margin-top: 6px;
+    color: #dceaff;
+    font-size: 15px;
+}
+
+.main-content:has(.report-section) .profile {
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* ---------- Section cards ---------- */
+
+.main-content:has(.report-section) .report-section {
+    margin: 0 0 22px;
+    padding: 28px 32px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(20, 47, 80, 0.06);
+}
+
+.main-content:has(.report-section) .report-section h2 {
+    position: relative;
+    margin: 0 0 22px;
+    padding-left: 16px;
+    color: #142f50;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Blue accent bar before each section title */
+.main-content:has(.report-section) .report-section h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    bottom: 3px;
+    width: 5px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #347fc0, #173b70);
+}
+
+/* ---------- Summary boxes ---------- */
+
+.main-content:has(.report-section) .report-summary {
+    gap: 18px;
+    margin: 0 0 24px;
+}
+
+.main-content:has(.report-section) .report-summary .report-card {
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(20, 47, 80, 0.14);
+}
+
+/* Soft decorative circle on each box */
+.main-content:has(.report-section) .report-summary .report-card::after {
+    content: "";
+    position: absolute;
+    right: -30px;
+    top: -34px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+}
+
+.main-content:has(.report-section) .report-summary .report-card h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    opacity: 0.95;
+}
+
+.main-content:has(.report-section) .report-summary .report-card p {
+    position: relative;
+    z-index: 1;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* ---------- Chart legend ---------- */
+
+.main-content:has(.report-section) .legend {
+    display: inline-flex;
+    gap: 20px;
+    padding: 9px 18px;
+    margin-bottom: 12px;
+    border: 1px solid #e8edf5;
+    border-radius: 999px;
+    background: #f8faff;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ---------- Bar chart ---------- */
+
+.main-content:has(.report-section) .chart-row {
+    grid-template-columns: 190px 1fr;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef2f8;
+}
+
+.main-content:has(.report-section) .chart-row:last-of-type {
+    border-bottom: 0;
+}
+
+.main-content:has(.report-section) .chart-row > :first-child {
+    color: #142f50;
+    font-weight: 600;
+}
+
+.main-content:has(.report-section) .bar-line {
+    margin: 4px 0;
+}
+
+.main-content:has(.report-section) .bar-line i {
+    height: 16px;
+    border-radius: 999px;
+}
+
+.main-content:has(.report-section) .bar-line b {
+    color: #142f50;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ---------- "View movement history" toggle ---------- */
+
+.main-content:has(.report-section) details {
+    margin-top: 20px;
+}
+
+.main-content:has(.report-section) summary {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-bottom: 16px;
+    border-radius: 999px;
+    background: #e7f0ff;
+    color: #1d4ed8;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.main-content:has(.report-section) summary:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+/* ---------- Tables ---------- */
+
+.main-content:has(.report-section) .report-table,
+.main-content:has(.report-section) .table-container {
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.main-content:has(.report-section) .report-section table {
+    min-width: 750px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.main-content:has(.report-section) .report-section table thead th {
+    padding: 15px 16px;
+    background: #eef4fc;
+    color: #173b70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #dbe5f2;
+}
+
+.main-content:has(.report-section) .report-section table tbody td {
+    padding: 14px 16px;
+    color: #303846;
+    font-size: 14px;
+    border-bottom: 1px solid #eef2f8;
+}
+
+.main-content:has(.report-section) .report-section table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.main-content:has(.report-section) .report-section table tbody tr:nth-child(even) td {
+    background: #fafcff;
+}
+
+.main-content:has(.report-section) .report-section table tbody tr:hover td {
+    background: #eef5ff;
+}
+
+/* ---------- Status badges ---------- */
+
+.main-content:has(.report-section) .badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ---------- Low-stock tiles ---------- */
+
+.main-content:has(.report-section) .tile {
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(185, 28, 28, 0.20);
+}
+
+/* ---------- Written report + print button ---------- */
+
+.main-content:has(.report-section) .report-intro {
+    padding: 16px 20px;
+    border-left: 5px solid #347fc0;
+    border-radius: 10px;
+    background: #eef4fc;
+    color: #334155;
+    line-height: 1.7;
+}
+
+.main-content:has(.report-section) .print-btn {
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #173b70, #2878bd);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(23, 59, 112, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.main-content:has(.report-section) .print-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(23, 59, 112, 0.30);
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+    .main-content:has(.report-section) .topbar {
+        padding: 20px;
+    }
+
+    .main-content:has(.report-section) .report-section {
+        padding: 18px;
+    }
+
+    .main-content:has(.report-section) .chart-row {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================================
+   ADMIN DASHBOARD - MODERN RESTYLE (same look as other pages)
+   Load AFTER style.css:
+   <link rel="stylesheet" href="dashboard-page.css">
+===================================================== */
+
+/* ---------- Header banner ---------- */
+
+.main-content:has(.stats-container) .topbar {
+    min-height: 0;
+    padding: 28px 34px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #102e53, #347fc0);
+    box-shadow: 0 8px 22px rgba(20, 47, 80, 0.13);
+}
+
+.main-content:has(.stats-container) .topbar h1,
+.main-content:has(.stats-container) .topbar h2 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.main-content:has(.stats-container) .topbar p {
+    color: #dceaff;
+    font-size: 15px;
+}
+
+.main-content:has(.stats-container) .topbar::after {
+    right: 150px;
+    opacity: 0.28;
+}
+
+.main-content:has(.stats-container) .profile {
+    position: relative;
+    z-index: 1;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* ---------- Stat cards ---------- */
+
+.main-content:has(.stats-container) .stat-card,
+.main-content:has(.stats-container) .dashboard-card {
+    min-height: 150px;
+    padding: 24px;
+    border-radius: 16px;
+    border-top: 1px solid #e8edf5;
+    border-right: 1px solid #e8edf5;
+    border-bottom: 1px solid #e8edf5;
+    box-shadow: 0 6px 20px rgba(20, 47, 80, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.main-content:has(.stats-container) .stat-card:hover,
+.main-content:has(.stats-container) .dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 26px rgba(20, 47, 80, 0.12);
+}
+
+.main-content:has(.stats-container) .stat-card h3,
+.main-content:has(.stats-container) .dashboard-card h3 {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.main-content:has(.stats-container) .stat-card h1,
+.main-content:has(.stats-container) .dashboard-card p {
+    color: #142f50;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+/* ---------- Overview panel ---------- */
+
+.main-content:has(.stats-container) .welcome-card {
+    padding: 28px 32px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(20, 47, 80, 0.07);
+}
+
+.main-content:has(.stats-container) .welcome-card h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* ---------- Recent movements card ---------- */
+
+.main-content:has(.stats-container) .recent-section {
+    padding: 28px 32px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(20, 47, 80, 0.06);
+}
+
+.main-content:has(.stats-container) .recent-section h2 {
+    margin: 0 0 6px;
+    color: #142f50;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.main-content:has(.stats-container) .recent-section > p,
+.main-content:has(.stats-container) .recent-section .section-header p {
+    margin: 0 0 18px;
+    color: #66778f;
+    font-size: 14px;
+}
+
+/* ---------- Movements table ---------- */
+
+.main-content:has(.stats-container) .recent-section .table-container {
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.main-content:has(.stats-container) .recent-section table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.main-content:has(.stats-container) .recent-section table thead th {
+    padding: 15px 16px;
+    background: #eef4fc;
+    color: #173b70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #dbe5f2;
+}
+
+.main-content:has(.stats-container) .recent-section table tbody td {
+    padding: 13px 16px;
+    background: #ffffff;
+    color: #303846;
+    font-size: 14px;
+    border-bottom: 1px solid #eef2f8;
+    vertical-align: middle;
+}
+
+.main-content:has(.stats-container) .recent-section table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.main-content:has(.stats-container) .recent-section table tbody tr:nth-child(even) td {
+    background: #fafcff;
+}
+
+.main-content:has(.stats-container) .recent-section table tbody tr:hover td {
+    background: #eef5ff;
+}
+
+/* Product name bold, code grey, quantity bold */
+.main-content:has(.stats-container) .recent-section table tbody td:nth-child(1) {
+    color: #142f50;
+    font-weight: 600;
+}
+
+.main-content:has(.stats-container) .recent-section table tbody td:nth-child(2) {
+    color: #64748b;
+    letter-spacing: 0.3px;
+}
+
+.main-content:has(.stats-container) .recent-section table tbody td:nth-child(4) {
+    color: #142f50;
+    font-weight: 700;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+    .main-content:has(.stats-container) .topbar {
+        padding: 20px;
+    }
+
+    .main-content:has(.stats-container) .topbar::after {
+        right: 25px;
+    }
+
+    .main-content:has(.stats-container) .welcome-card,
+    .main-content:has(.stats-container) .recent-section {
+        padding: 18px;
+    }
+}
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
+  background: linear-gradient(180deg, #14305a 0%, #0a1b38 100%);
+  color: #fff;
+}
+
+.sidebar-logo {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 28px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;                 /* logout-ah bottom-ku push pannum */
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #cfdcf2;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(3px);
+}
+
+.sidebar nav a.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow: inset 3px 0 0 #4da3ff;
+}
+
+.sidebar .logout-btn {
+  margin-top: 16px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #dc3545;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+/* Logout right below the menu */
+.sidebar nav {
+    flex: 0 0 auto !important;
+}
+
+.sidebar > button {
+    margin-top: 24px !important;
+}
+/* Product card image smaller */
+.product-card img,
+.product-image img,
+.product-img {
+    width: 100%;
+    height: 150px !important;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 10px;
+}
+
+.product-image,
+.product-img-wrap {
+    height: 150px !important;
+}
+
+/* Card details tighter */
+.product-card h3 {
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.product-card p {
+    margin: 2px 0;
+    font-size: 13px;
+}
+/* Add to Cart button */
+.product-card button,
+.add-to-cart,
+.add-cart-btn,
+.btn-add-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #173b70, #2878bd);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(23, 59, 112, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+/* little cart icon before the text */
+.product-card button::before,
+.add-to-cart::before,
+.add-cart-btn::before,
+.btn-add-cart::before {
+    content: "🛒";
+    font-size: 15px;
+}
+
+.product-card button:hover:not(:disabled),
+.add-to-cart:hover:not(:disabled),
+.add-cart-btn:hover:not(:disabled),
+.btn-add-cart:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(23, 59, 112, 0.30);
+    filter: brightness(1.08);
+}
+
+.product-card button:active:not(:disabled),
+.add-to-cart:active:not(:disabled),
+.add-cart-btn:active:not(:disabled),
+.btn-add-cart:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* out of stock / disabled */
+.product-card button:disabled,
+.add-to-cart:disabled,
+.add-cart-btn:disabled,
+.btn-add-cart:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    box-shadow: none;
+    cursor: not-allowed;
 }

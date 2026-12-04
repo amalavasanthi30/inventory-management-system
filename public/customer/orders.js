@@ -1,5 +1,4 @@
 const ordersContainer = document.getElementById("ordersContainer");
-const orderCount = document.getElementById("orderCount");
 
 function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, ch => ({
@@ -32,7 +31,6 @@ function showMessage(icon, title, text, extraHtml = "", isError = false) {
 }
 
 function renderOrders(orders) {
-    orderCount.textContent = `${orders.length} ${orders.length === 1 ? "Order" : "Orders"}`;
 
     if (orders.length === 0) {
         showMessage(
@@ -44,27 +42,37 @@ function renderOrders(orders) {
         return;
     }
 
-    const rows = orders.map((order, index) => {
+    // one table row per ORDER ITEM; the same order ID repeats on each of its rows
+    let serial = 0;
+
+    const rows = orders.map(order => {
         const status = order.status || "Pending";
         const date = new Date(order.orderDate || order.createdAt);
+        const items = order.items || [];
 
-        const items = (order.products || []).map(item => `
-            <div class="ord-product">
-                <span>${escapeHtml(item.productName)}</span>
-                <small>${money(item.price)} × ${escapeHtml(item.quantity)}</small>
-            </div>
-        `).join("");
+        return items.map((item, i) => {
+            serial++;
+            const first = i === 0;
 
-        return `
-            <tr>
-                <td>${index + 1}</td>
-                <td class="ord-id">${escapeHtml(order.orderId)}</td>
-                <td>${date.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</td>
-                <td>${items}</td>
-                <td class="ord-amount">${money(order.totalAmount)}</td>
-                <td><span class="ord-status ${escapeHtml(status.toLowerCase())}">${escapeHtml(status)}</span></td>
-            </tr>
-        `;
+            return `
+                <tr>
+                    <td>${serial}</td>
+                    <td class="ord-id">${escapeHtml(order.orderNumber)}</td>
+                    <td>${date.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</td>
+                    <td>
+                        <div class="ord-product">
+                            <span>${escapeHtml(item.productName)}</span>
+                            <small>${money(item.price)} × ${escapeHtml(item.quantity)}</small>
+                        </div>
+                    </td>
+                    <td class="ord-amount">
+                        ${money(item.subtotal)}
+                        ${first ? `<small style="display:block">Order total: ${money(order.totalAmount)}</small>` : ""}
+                    </td>
+                    <td><span class="ord-status ${escapeHtml(status.toLowerCase())}">${escapeHtml(status)}</span></td>
+                </tr>
+            `;
+        }).join("");
     }).join("");
 
     ordersContainer.innerHTML = `
@@ -75,7 +83,7 @@ function renderOrders(orders) {
                         <th>#</th>
                         <th>Order ID</th>
                         <th>Date</th>
-                        <th>Products</th>
+                        <th>Product</th>
                         <th>Total</th>
                         <th>Status</th>
                     </tr>
@@ -97,7 +105,7 @@ async function loadOrders() {
     showMessage("⏳", "Loading orders...", "");
 
     try {
-        const response = await fetch(`/api/orders/${customerId}`);
+        const response = await fetch(`/api/orders/customer/${customerId}`);
         const data = await response.json();
 
         if (!response.ok) {

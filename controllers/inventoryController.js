@@ -3,6 +3,7 @@ import Inventory from "../models/Inventory.js";
 import Product from "../models/Product.js";
 import Supplier from "../models/Supplier.js";
 import Order from "../models/Order.js";
+import OrderItem from "../models/OrderItem.js";
 import { sendLowStockEmail } from "../services/emailService.js";
 
 // STOCK IN
@@ -115,9 +116,10 @@ export const stockOut = async (req, res) => {
         }
 
         // Check product in order
-        const orderItem = existingOrder.products.find(
-            item => String(item.productId) === String(product)
-        );
+        const orderItem = await OrderItem.findOne({
+            order: existingOrder._id,
+            product
+        });
 
         if (!orderItem) {
             return res.status(400).json({
@@ -172,16 +174,28 @@ export const stockOut = async (req, res) => {
         // Create inventory record
         const inventory = await Inventory.create({
             product: existingProduct._id,
-            customer: existingOrder.customerId,
+            customer: existingOrder.customer,
             order: existingOrder._id,
             movementType: "OUT",
             quantity: stockQuantity,
             notes
         });
 
-        // Update order immediately
-        existingOrder.status = "Delivered";
-        await existingOrder.save();
+        // Order becomes Delivered only when EVERY item is fully dispatched
+        const allItems = await OrderItem.find({ order: existingOrder._id });
+        const outRows = await Inventory.find({ order: existingOrder._id, movementType: "OUT" });
+
+        const allDone = allItems.every(item => {
+            const sent = outRows
+                .filter(row => String(row.product) === String(item.product))
+                .reduce((sum, row) => sum + row.quantity, 0);
+            return sent >= item.quantity;
+        });
+
+        if (allDone) {
+            existingOrder.status = "Delivered";
+            await existingOrder.save();
+        }
 
         // Low stock email
         if (
@@ -199,7 +213,7 @@ export const stockOut = async (req, res) => {
 
         return res.status(200).json({
             success: true,
-            message: "Stock OUT completed successfully. Order Delivered!",
+            message: allDone ? "Stock OUT completed. Order Delivered!" : "Stock OUT completed. Other items of this order are still pending.",
             availableQuantity: existingProduct.quantity,
             orderStatus: existingOrder.status,
             inventory
@@ -222,7 +236,7 @@ export const getInventoryHistory = async (req, res) => {
             .populate("product", "name productCode category")
             .populate("supplier", "supplierName email")
             .populate("customer", "customerName name")
-            .populate("order", "orderId")
+            .populate("order", "orderNumber")
             .sort({ movementDate: -1 });
 
         return res.status(200).json({

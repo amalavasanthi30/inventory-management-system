@@ -222,10 +222,7 @@ function openProductForm(product = null) {
                 <input type="number" name="quantity"
                     value="${product?.quantity ?? ""}" min="0" required>
 
-                <label>Reorder Level</label>
-                <input type="number" name="reorderLevel"
-                    value="${product?.reorderLevel ?? 10}" min="0" required>
-
+        
                 <label>Description</label>
                 <textarea name="description">${product?.description || ""}</textarea>
 

@@ -18,12 +18,13 @@ function initializeCustomerNavbar() {
 
             // Clear customer login token
             localStorage.removeItem("customerToken");
+            localStorage.removeItem("customer");
 
             // Clear customer session if stored
             sessionStorage.removeItem("customerToken");
 
-            // Redirect to common login page
-            window.location.replace("/login.html");
+            // Redirect to registration page
+            window.location.replace("/register.html");
         }
 
     });

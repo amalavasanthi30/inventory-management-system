@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Inventory Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <img class="auth-banner" src="images/inventory-background.jpg" alt="Warehouse with stock shelves and a forklift">
+
+            <h1>📦 Inventory Management</h1>
+            <h2>Create Account</h2>
+            <p>Register as a new customer</p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password (minimum 8 characters)</label>
+                    <input type="password" id="password" name="password" minlength="8" required>
+                </div>
+
+                <button type="submit" id="registerBtn">Register</button>
+
+                <p id="message"></p>
+
+                <p class="auth-link">Already registered? <a href="login.html">Login here</a></p>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script src="register.js"></script>
+</body>
+</html>

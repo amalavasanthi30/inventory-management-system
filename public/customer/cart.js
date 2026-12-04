@@ -153,8 +153,11 @@ checkoutBtn.addEventListener("click", async function() {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                customerId,
-                products: cart
+                customer: customerId,
+                items: cart.map(item => ({
+                    product: item.id,
+                    quantity: item.quantity
+                }))
             })
         });
 
@@ -165,7 +168,7 @@ checkoutBtn.addEventListener("click", async function() {
             throw new Error(data.error ? `${data.message}: ${data.error}` : (data.message || "Order failed"));
         }
 
-        alert("Order placed successfully! Order ID: " + data.order.orderId);
+        alert("Order placed successfully! Order ID: " + data.order.orderNumber);
 
         // Clear cart only after successful order creation.
         cart = [];
