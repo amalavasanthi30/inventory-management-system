@@ -13,7 +13,8 @@ export const connectMCP = async () => {
 
         const transport = new StdioClientTransport({
             command: "node",
-            args: ["inventoryMCPServer.js"]
+            args: ["inventoryMCPServer.js"],
+              env: { ...process.env }
         });
 
         await mcpClient.connect(transport);
