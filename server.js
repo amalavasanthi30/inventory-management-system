@@ -1,13 +1,26 @@
 
-import "dotenv/config";
+console.error("DEBUG 1: Server file started");
+await import("dotenv/config");
+console.error("DEBUG 2: Environment loaded");
 
-import dns from "node:dns";
-import startLowStockJob from "./job/lowStockJob.js";
-import app from "./app.js";
-import connectDB from "./config/db.js";
-import { connectMCP } from "./services/inventoryMCPClient.js";
-
+const dns = await import("node:dns");
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
+console.error("DEBUG 3: DNS loaded");
+
+// import dns from "node:dns";
+const { default: startLowStockJob } = await import("./job/lowStockJob.js");
+console.error("DEBUG 4: Cron imported");
+
+const { default: app } = await import("./app.js");
+console.error("DEBUG 5: App imported");
+
+const { default: connectDB } = await import("./config/db.js");
+console.error("DEBUG 6: Database imported");
+
+import { connectMCP } from "./services/inventoryMCPClient.js";
+console.error("DEBUG 7: MCP imported");
+
+// dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const PORT = process.env.PORT || 5000;
 
